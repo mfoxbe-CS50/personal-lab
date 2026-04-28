@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Lab — Michel Fox Berens</title>
+<meta name="description" content="Personal Lab — projets de Michel Fox Berens. Builder indépendant, tech EU souveraine, basé à Ferney-Voltaire.">
+<meta name="theme-color" content="#0a0b0f">
+<meta property="og:title" content="Personal Lab — Michel Fox Berens">
+<meta property="og:description" content="Projets en cours : PipeVolt'AI, Fox Agent, et plus.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='monospace' font-size='18' font-weight='700' fill='%2300e5ff'%3E%2F%3C/text%3E%3C/svg%3E">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif;
+    background: #0a0b0f;
+    color: #e4e4e7;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .bg {
+    background-image:
+      radial-gradient(circle at 20% 0%, rgba(0, 229, 255, 0.08), transparent 50%),
+      radial-gradient(circle at 80% 30%, rgba(178, 75, 243, 0.08), transparent 50%),
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: auto, auto, 40px 40px, 40px 40px;
+    min-height: 100vh;
+  }
+  .gradient-text {
+    background: linear-gradient(135deg, #00e5ff, #b24bf3);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+  .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  header {
+    padding: 32px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  header .container {
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 12px;
+    font-weight: 700; font-size: 16px;
+    letter-spacing: -0.01em;
+  }
+  .logo-mark {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: linear-gradient(135deg, #00e5ff, #b24bf3);
+    display: flex; align-items: center; justify-content: center;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 16px; font-weight: 700; color: #0a0b0f;
+  }
+  .nav-links {
+    display: flex; gap: 24px;
+    font-size: 14px;
+  }
+  .nav-links a {
+    color: #a1a1aa;
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .nav-links a:hover { color: #fff; }
+
+  .hero { padding: 96px 0 64px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border-radius: 100px;
+    background: rgba(0, 229, 255, 0.08);
+    color: #00e5ff;
+    border: 1px solid rgba(0, 229, 255, 0.2);
+    font-size: 12px; font-weight: 500;
+    margin-bottom: 28px;
+  }
+  .badge .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: #00e5ff;
+    box-shadow: 0 0 8px #00e5ff;
+  }
+  h1 {
+    font-size: clamp(40px, 6vw, 64px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    margin-bottom: 20px;
+  }
+  .lede {
+    font-size: 18px;
+    color: #a1a1aa;
+    max-width: 640px;
+    margin-bottom: 16px;
+  }
+  .meta {
+    font-size: 14px;
+    color: #71717a;
+    display: flex; gap: 16px; flex-wrap: wrap;
+  }
+  .meta span::before {
+    content: "→ ";
+    color: #52525b;
+  }
+
+  section.projects { padding: 32px 0 96px; }
+  .section-title {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #71717a;
+    margin-bottom: 24px;
+    font-weight: 600;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 28px;
+    transition: border-color 0.2s, transform 0.2s, background 0.2s;
+    display: flex; flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+  }
+  a.card:hover {
+    border-color: rgba(0, 229, 255, 0.3);
+    background: rgba(0, 229, 255, 0.03);
+    transform: translateY(-2px);
+  }
+  .card-head {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 16px;
+    gap: 12px;
+  }
+  .card h2 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .status {
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 100px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .status.live {
+    background: rgba(0, 255, 150, 0.1);
+    color: #00ff96;
+    border: 1px solid rgba(0, 255, 150, 0.2);
+  }
+  .status.soon {
+    background: rgba(255, 200, 0, 0.08);
+    color: #fbbf24;
+    border: 1px solid rgba(255, 200, 0, 0.2);
+  }
+  .card p {
+    color: #a1a1aa;
+    font-size: 15px;
+    margin-bottom: 20px;
+    flex: 1;
+  }
+  .tags {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-bottom: 16px;
+  }
+  .tag {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.04);
+    color: #d4d4d8;
+    border: 1px solid rgba(255,255,255,0.06);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  .card-link {
+    font-size: 14px;
+    color: #00e5ff;
+    font-weight: 500;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .card-link.muted { color: #71717a; }
+
+  footer {
+    padding: 40px 0;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    color: #71717a;
+    font-size: 13px;
+  }
+  footer .container {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 16px;
+  }
+  footer a {
+    color: #a1a1aa;
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  footer a:hover { color: #fff; }
+  footer .links {
+    display: flex; gap: 20px;
+  }
+
+  @media (max-width: 600px) {
+    header { padding: 20px 0; }
+    .nav-links { gap: 16px; font-size: 13px; }
+    .hero { padding: 64px 0 48px; }
+    .grid { grid-template-columns: 1fr; }
+    .card { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="bg">
+
+<header>
+  <div class="container">
+    <div class="logo">
+      <div class="logo-mark">/</div>
+      <span>Personal Lab</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#projects">Projets</a>
+      <a href="https://github.com/mfoxbe" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="badge"><span class="dot"></span> Work in progress</div>
+    <h1>
+      <span class="gradient-text">Personal Lab</span><br>
+      de Michel Fox Berens
+    </h1>
+    <p class="lede">
+      Builder indépendant. Je construis des outils tech avec un focus
+      souveraineté européenne, IA appliquée, et automatisation B2B.
+    </p>
+    <div class="meta">
+      <span>Ferney-Voltaire, France</span>
+      <span>Frontière franco-suisse</span>
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="container">
+    <div class="section-title">Projets en cours</div>
+    <div class="grid">
+
+      <a href="https://fox-berens.onrender.com" target="_blank" rel="noopener" class="card">
+        <div class="card-head">
+          <h2>PipeVolt'AI</h2>
+          <span class="status live">Live · v0.9.2</span>
+        </div>
+        <p>
+          Routeur IA souverain européen. 6 fournisseurs EU (Mistral, Apertus,
+          Lucie...), routage intelligent par tâche, GDPR-native, mode Battle
+          et Smart Chains. SaaS B2B, plans Solo / Team / Souverain.
+        </p>
+        <div class="tags">
+          <span class="tag">FastAPI</span>
+          <span class="tag">Next.js</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">Stripe</span>
+          <span class="tag">EU Sovereign</span>
+        </div>
+        <span class="card-link">Voir le produit →</span>
+      </a>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Fox Agent</h2>
+          <span class="status soon">Coming soon</span>
+        </div>
+        <p>
+          Assistant IA personnel. R&amp;D en cours sur orchestration multi-agents,
+          mémoire persistante, et intégration outils. Plus de détails à venir.
+        </p>
+        <div class="tags">
+          <span class="tag">AI Agents</span>
+          <span class="tag">R&amp;D</span>
+        </div>
+        <span class="card-link muted">Bientôt</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div>&copy; 2026 Michel Fox Berens</div>
+    <div class="links">
+      <a href="https://github.com/mfoxbe" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://fox-berens.onrender.com" target="_blank" rel="noopener">PipeVolt'AI</a>
+    </div>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
