@@ -191,6 +191,25 @@
     display: inline-flex; align-items: center; gap: 6px;
   }
   .card-link.muted { color: #71717a; }
+  .time-track {
+    display: flex; gap: 12px; flex-wrap: wrap;
+    margin-bottom: 14px;
+    font-size: 12px;
+    color: #a1a1aa;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  .time-track b { color: #00e5ff; font-weight: 600; }
+  .time-summary {
+    margin-top: 24px;
+    padding: 16px 20px;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    background: rgba(255,255,255,0.02);
+    font-size: 13px;
+    color: #a1a1aa;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  .time-summary b { color: #fff; }
 
   footer {
     padding: 40px 0;
@@ -260,7 +279,7 @@
     <div class="section-title">Projets en cours</div>
     <div class="grid">
 
-      <a href="https://fox-berens.onrender.com" target="_blank" rel="noopener" class="card">
+      <a href="https://fox-berens.onrender.com" target="_blank" rel="noopener" class="card" data-project="PipeVolt'AI">
         <div class="card-head">
           <h2>PipeVolt'AI</h2>
           <span class="status live">Live · v0.9.2</span>
@@ -280,7 +299,7 @@
         <span class="card-link">Voir le produit →</span>
       </a>
 
-      <div class="card">
+      <div class="card" data-project="Fox Agent">
         <div class="card-head">
           <h2>Fox Agent</h2>
           <span class="status soon">Coming soon</span>
@@ -297,8 +316,38 @@
       </div>
 
     </div>
+    <div class="time-summary" id="time-summary" hidden></div>
   </div>
 </section>
+
+<script>
+(async () => {
+  try {
+    const res = await fetch('time-log.json', { cache: 'no-store' });
+    if (!res.ok) return;
+    const { entries } = await res.json();
+    const totals = {};
+    for (const e of entries) {
+      const m = e.date.slice(0, 7);
+      if (m !== '2026-03' && m !== '2026-04') continue;
+      totals[e.project] ??= { mar: 0, apr: 0 };
+      totals[e.project][m === '2026-03' ? 'mar' : 'apr'] += e.hours;
+    }
+    let grandMar = 0, grandApr = 0;
+    document.querySelectorAll('.card[data-project]').forEach(card => {
+      const t = totals[card.dataset.project] || { mar: 0, apr: 0 };
+      grandMar += t.mar; grandApr += t.apr;
+      const el = document.createElement('div');
+      el.className = 'time-track';
+      el.innerHTML = `Mars <b>${t.mar}h</b> · Avril <b>${t.apr}h</b> · Total <b>${t.mar + t.apr}h</b>`;
+      card.querySelector('.card-link').before(el);
+    });
+    const sum = document.getElementById('time-summary');
+    sum.hidden = false;
+    sum.innerHTML = `Temps total — Mars <b>${grandMar}h</b> · Avril <b>${grandApr}h</b> · <b>${grandMar + grandApr}h</b>`;
+  } catch {}
+})();
+</script>
 
 <footer>
   <div class="container">
